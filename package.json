@@ -1,0 +1,15 @@
+{
+  "name": "hacklab-mini",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Four small ethical hacking challenges in a local, fake shop.",
+  "type": "module",
+  "engines": { "node": ">=24.14.0" },
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "seed": "node server/database/seed.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": { "express": "^5.1.0" }
+}
