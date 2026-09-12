@@ -40,3 +40,10 @@ An automated Chrome session completed all four labs through their real UI and lo
 
 ## Request editor follow-up
 The first IDOR lab now has an editable order number and Send request button. Chrome testing completed this lab entirely through the page: missing order feedback, changing 1001 to 1002, reading the returned flag, and submitting it. All ten server tests and all four browser flows passed again. The profile hints now explain copying the Request URL into a new tab.
+
+
+## 13 September 2026 — community update
+
+22 tests pass: 17 existing plus 5 community tests covering valid/invalid captures, prerequisites, replay idempotency, referrals, unique handles, private email projection, consent, early access, first-100 cutoff, local persistence, and racing conditional writes. The online race test uses a fake store, not production Netlify Blobs.
+
+Online assets build successfully and retain the expected-flag leak check. Headless Chrome verified all four captures, rank display, handle save, founding badge PNG download, launch consent/reservation and refresh persistence with an isolated temporary database. No page errors; no horizontal overflow at 390px across home, labs, community and first challenge. Desktop/mobile community screenshots inspected. Actual online storage, production deployment, full accessibility and anti-abuse/load testing remain unverified. No production records, outreach or deployment were performed.

@@ -1,4 +1,5 @@
 import express from 'express';
+import { localCommunity } from './community-local.js';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,6 +25,11 @@ export function createApp(path = databasePath) {
     next();
   });
   app.use(express.json({ limit: '2kb' }));
+  const community = localCommunity(path + '.community.db');
+  app.use('/api/community', async (req,res,next) => {
+    try { const response=await community(new Request(`http://${req.headers.host}${req.originalUrl}`,{method:req.method,headers:req.headers,...(req.method==='POST' ? {body:JSON.stringify(req.body)} : {})})); res.status(response.status); response.headers.forEach((v,k)=>res.setHeader(k,v)); res.send(await response.text()); } catch(error){next(error);}
+  });
+  app.get('/r/:handle', (req,res)=>res.redirect('/community.html?ref='+encodeURIComponent(req.params.handle)));
   app.use('/api', idorRoutes(path), sqliRoutes(path));
   app.post('/api/submit-flag', (req, res) => {
     const { challengeId, flag } = req.body ?? {};

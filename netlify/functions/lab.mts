@@ -1,3 +1,4 @@
+import { onlineCommunity } from './_shared/community.mjs';
 import type { Config } from '@netlify/functions';
 import { timingSafeEqual } from 'node:crypto';
 import { challenges } from '../../server/flags.js';
@@ -69,6 +70,9 @@ export default async function handler(req: Request) {
   if (req.headers.get('sec-fetch-site') === 'cross-site' ||
       (req.headers.has('origin') && req.headers.get('origin') !== url.origin)) return reply({ error: 'Open this request from the training site.' }, 403);
   const path = url.pathname;
+  if(path === '/api/community' || path.startsWith('/api/community/')) {
+    try { return await onlineCommunity(req); } catch { return reply({error:'Community storage is unavailable. Please retry shortly.'},503); }
+  }
   const order = path.match(/^\/api\/orders\/(\d{1,8})$/);
   if (req.method === 'GET') {
     if (path === '/api/edition') return reply({ simulated: true });

@@ -19,7 +19,7 @@ Open **http://localhost:3000** in Chrome or Firefox. Leave the terminal running.
 For this delivered copy on Windows:
 
 ```powershell
-cd "C:\Users\Umer\Documents\Codex\2026-09-12\mak\outputs\hacklab-mini"
+cd "D:\projects\hacklab-mini"
 npm install
 npm run seed
 npm start
@@ -160,3 +160,14 @@ npm run dev:online
 Netlify configuration lives in `netlify.toml`. Static browser files are built into ignored `dist/`, and one serverless function serves `/api/*`. The generated online pages clearly state that the SQL exercises are simulated and no real database is exposed.
 
 The Netlify project is `hacklab-mini-micki1234`, with project ID `0ada5f3b-f59e-4333-a73e-5444ccc453da`. Connecting the GitHub repository to that project enables automatic deployment after future pushes to `main`.
+
+
+## Community features (13 September 2026)
+
+Open `/community.html` for your hacker profile and leaderboard. Complete all four exercises (both IDOR and SQLi tracks) to compete for one of 100 numbered founding badges. Download a PNG to share. Rankings use completed challenges, then the first time that total was reached; speed is personal only.
+
+Choose your public handle once, then share `/r/your-handle`. A new browser profile earns referral credit after its first flag. Two credited invites OR joining the private launch list reserves Mission #03 early access after both tracks are finished. Three invites earn Trail Guide. Mission #03 is still in development; no emails are sent automatically.
+
+Profiles use a browser cookie with no recovery/cross-device login. Launch emails require explicit consent and are never exposed on the board. Clearing local learning progress does not erase community records. Old localStorage completions must be replayed to earn a server-recorded rank. Fixed flags and browser identities do not prevent cheating or self-referrals from another browser.
+
+Local records use a separate SQLite file beside the fake shop database; it must never be published. Online records use `@netlify/blobs` with conditional saves. Shared state is capped at 5,000 profiles and is an MVP, not a production-scale anti-abuse system. See START-HERE-FOR-AI.md for deployment status, privacy and operational limits.

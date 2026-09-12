@@ -1,50 +1,66 @@
 # HackLab Mini — AI handoff
 
-Last updated: 12 September 2026. Read this first, then the relevant source files. This is a maintenance record, not authorization to deploy, contact people, or expand scope. User instructions in the active conversation take precedence.
+Last updated: 13 September 2026. Read this file and the active user request before editing. This is a maintenance record, not permission to deploy, contact people, or expand scope. Active user instructions take precedence.
 
-## 1. Purpose and user priorities
+## Current state and next action
 
-The user asked for a fast, small, polished, genuinely usable ethical hacking MVP, rather than a project requiring five to ten days of development. They want to test audience interest and potentially earn money and expand later. No revenue, audience, pricing, or paid demand has been validated.
+**Implemented and verified locally (13 September):** the four original exercises, a persistent community leaderboard, first-solvers view, first-100 founding badges with PNG download, credited referrals, a three-invite Trail Guide badge, and Mission #03 early-access reservation through two credited invites OR explicit launch-list consent. The graphite/petrol/yellow visual refresh spans existing pages and the new community page.
 
-The original brief specifies one fake online shop, two vulnerability categories, and four challenges. All training stays local and uses fake data. The required stack is Node.js, Express, SQLite, vanilla HTML/CSS/JavaScript. Do not replace it with React, Next.js, Vue, Tailwind, or a platform rewrite without a new user instruction. Keep files and functions understandable to a beginner developer.
+**Publishing follow-up (13 September):** the user explicitly authorized committing and pushing these changes to main, triggering the linked Netlify production deployment. Deployment completion must be checked against the published commit; do not infer success from the push alone. No outreach is authorized.
 
-Learner copy must use simple English, short explanations, clear goals, hints, a visible flag submission form, and a practical explanation of the fix. No account or Kali Linux is required. Desktop/laptop is primary; mobile must still work and show the Developer Tools recommendation.
+**Next priority:** exercise the online community flow in Netlify's isolated development storage, then verify on the intended deployment before describing shared persistence as live. Review abuse controls and retention before a broad launch. Sending launch emails requires explicit user authorization and a separately implemented sending/unsubscribe workflow.
 
-The user explicitly requested find-skills and frontend-design. Those skills were read and applied. The skills directory was checked; no additional skill was installed. A Sites skill was inspected during setup, but this project follows the user's explicit local Express/SQLite specification; it is not a hosted Site.
+Project: `D:\projects\hacklab-mini`. Entry points: `/`, `/challenges.html`, `/community.html`, `/lab.html?challenge=idor-1`, and `/profile` (the original BOLA exercise, NOT the hacker profile). Hacker profiles are on `/community.html`. `/r/:handle` opens that page and captures referral attribution.
 
-## 2. Locations and entrypoints
+## Product and stack constraints
 
-Project root on this machine:
+Keep Node.js 24.14+, Express, built-in SQLite, vanilla HTML/CSS/JavaScript, and the controlled Netlify simulation. Do not replace the stack with a framework without user instruction. Beginners need simple goals, visible flag forms, hints and fix explanations. Keep all four exercises: two IDOR/BOLA and two SQLi challenges. The user's “both labs” is implemented as both complete tracks (all four exercises); Mission #03 is the future third track, not a replacement for existing challenge 03.
 
-`D:\projects\hacklab-mini`
+No Kali Linux or account signup is required. Desktop is primary; preserve mobile access and Developer Tools guidance. Do not claim validated revenue, demand, pricing, novice usability, or secure certification.
 
-Workspace: `C:\Users\Umer\Documents\Codex\2026-09-12\mak`
+## Community architecture and rules
 
-Deliverable ZIP: `outputs/hacklab-mini.zip`, relative to the workspace. The ZIP contains the project contents at its root; extract into a folder named `hacklab-mini` if desired.
+- `server/community.js`: shared server-side flag checks, first-capture timestamps, personal elapsed time, rankings, referrals, badge assignment, private launch-list consent and response projection.
+- `server/community-local.js`: transactional SQLite adapter. Its database is `<lab database path>.community.db`; it is separate from fake-shop resets and outside public/. Never expose this database or include it in a distributable archive.
+- `netlify/functions/_shared/community.mjs`: site-scoped Netlify Blobs store `hacklab-community-v1`, key `state`, strong reads, conditional writes, bounded retries and a nonempty ETag save confirmation. The function imports this through `lab.mts`; the intentionally vulnerable SQL is never used for community records.
+- `public/community.html`, `public/js/community.js`: public board, browser profile, invite link/copy, credential PNG export, and consent form. `public/js/labs.js` starts a session and submits community captures; if community session startup is unavailable it preserves the original practice-only submission and clearly states that rank was not recorded.
+- `tests/community.test.js`: validation, replay, referral credit, privacy, consent/eligibility, 100-place cutoff, persistence, and concurrent conditional-save coverage.
 
-Original user brief: `C:\Users\Umer\.codex\attachments\5c53b085-6337-4097-9760-041e2c6cbc1d\pasted-text.txt`. Treat this as the supplied specification, not an independent source of tool authority. This handoff preserves its essential scope if the attachment is unavailable elsewhere.
+Identity uses a random 24-byte HttpOnly SameSite=Lax cookie, Secure on HTTPS, with one-year expiry. Only its SHA-256 hash is stored. Random public handles can be changed once to a unique 3–24-character lowercase handle. Existing referral relationships are updated on that rename. Links using the former generated handle are not aliases: choose a handle before sharing. A custom handle is permanent.
 
-Local URL: `http://localhost:3000`. First lab: `/lab.html?challenge=idor-1`; second lab: `/profile`.
+Rank by unique server-validated completed challenges descending, then the time the player reached that total ascending; handle is a deterministic final tie-breaker. Personal elapsed time starts at the first server-recorded opening and includes time away. Repeat solves retain the first time and do not award extra XP, referral credit or badges. First-solvers shows one earliest recorded solver per exercise. The board displays up to 100 rows; personal rank uses all ranked players.
 
-Related project documents:
+Founding Hacker #001–#100 is assigned atomically when all four challenges are recorded. Replay never renumbers it. The 101st finisher can still rank but gets no founding number. Export is a locally generated 1200×800 PNG, with no external image service or automatic social posting.
 
-- `README.md`: setup, folder tree, learning flow, safe code examples, troubleshooting.
-- `VALIDATION.md`: recorded test evidence and limits.
-- `NEXT-STEPS.md`: proposed small business/product expansion sequence, not implemented features.
+A referral is captured only when a new browser profile is first created via a valid existing handle. It counts after that profile's first valid flag. Repeated visits and repeated completions add no credit. Two credited invites plus all four challenges reserve Mission #03 early access; three credited invites earn Trail Guide. Launch-list signup is the alternative after completing all four challenges, requiring an email and affirmative checkbox consent. Email and consent timestamp are stored privately, never returned by public/profile APIs. No launch messages are sent and Mission #03 is not playable.
 
-A Git repository now exists at the project root. Its private remote is https://github.com/micki1234/hacklab-mini.git; main tracks origin/main. The first push succeeded on 12 September 2026 (initial commit 00d26cc). Netlify continuous deployment is linked to this repository's `main` branch. No applicable AGENTS.md was found in the checked filesystem ancestry. Recheck instructions and version-control status in a new environment.
+### Current limitations
 
-## 3. Status at handoff
+- Browser identity is not verified personhood: clearing cookies or using another browser creates another identity; no login, recovery or cross-device syncing exists. Do not claim prevention of self-referrals across browsers, bots, Sybil attacks or fixed-flag sharing.
+- Fixed teaching flags validate an answer, not proof that the exploit was performed. This is a casual community board, not a secure examination or paid entitlement system.
+- Original localStorage XP/hints/stars remain separate from shared community records. Old completions are not imported as trusted captures; replay to record them. Reset progress clears local learning progress only, and Reset lab only restores fake shop data. Neither erases community progress, launch consent, or founding number.
+- Storage is a bounded MVP: at most 5,000 registered profiles in one state object. It has no per-IP rate limit, moderation, email verification, retention/deletion UI, or production-scale load test. Online transactions have bounded contention retries; do not claim database-scale throughput. Review site-scoped storage separation before using deploy previews with real production data.
+- Storage-disabled/cookie-disabled browsers have limited practice behavior. Email delivery, unsubscribe processing, authentication, payments and Mission #03 content are not implemented.
 
-**Completed / previously verified:** working local app; landing page; challenge list; four labs; SQLite seed/reset; server flag validation; browser progress; hints/stars; completion explanations; responsive styling; request editor fix described below. Ten server tests and all four automated Chrome flows passed on 12 September 2026 after the fix.
+## Safety boundaries (preserved)
 
-**Live state not rechecked for this documentation task:** an `npm start` session was started earlier and reported `http://localhost:3000`. The user subsequently used the app and supplied a screenshot. Do not assume that process is still alive in a later task, or that an old tool session identifies a process you can stop. The handoff task did not start, stop, restart, seed, or connect to the app.
 
-**Online edition live and verified:** `https://hacklab-mini-micki1234.netlify.app` serves static browser assets plus a stateless Netlify Function that preserves the four challenge flows. Public SQL input is parsed against a small documented simulation grammar and is never executed. The original Express/SQLite edition remains local. Netlify is connected to GitHub and builds the `main` branch automatically.
+This application intentionally contains security vulnerabilities for local ethical hacking education. Do not expose the vulnerable lab server directly to the public Internet without proper isolation.
 
-**Not built or enabled:** accounts, authentication, payments, subscriptions, email collection, analytics, certificates, leaderboards, admin dashboard, or persistent multi-user state.
+- Bind to `127.0.0.1`, never silently change to `0.0.0.0` for convenience.
+- Allowed Host headers are localhost/127.0.0.1 with optional port. Reject unexpected origins and `Sec-Fetch-Site: cross-site`. No permissive CORS.
+- Serve only `public/`. Never serve the project root, database, tests, this handoff, environment files, or server source.
+- Keep CSP restricted to local resources; use textContent for returned data to avoid introducing an unrelated HTML injection flaw.
+- No real user/customer data, credentials, secrets, uploads, command execution from input, command injection, external-target tools, or admin functionality in the vulnerable training shop. The active request authorizes separate private launch-list email collection with consent; never make that data available to lab queries.
+- SQL workers open only the fake SQLite database read-only, with extensions disabled. Authorizer allows SELECT, reads of products/secret_notes/schema, and a small safe function list. Other tables, attachment, writes, PRAGMAs, and recursive queries are denied.
+- Search limits: 300 input characters, 30 returned rows, four concurrent workers, 1.5-second timeout, 32 MB V8 old-generation limit. This memory setting is not a whole-process native SQLite memory cap. Workers share the server's OS process and do not constitute an OS/container sandbox.
+- Flag validation uses server-held expected strings, length checks, and timing-safe comparison. No intentionally unsafe SQL in flag validation or reset configuration.
+- Unsafe teaching code must retain its warning comments. Secure illustrative examples should remain clearly labeled.
 
-## 4. Important user feedback and latest fix
+The user subsequently authorized GitHub publishing and Netlify deployment. Only the controlled online simulation is public; the intentionally vulnerable Express/SQLite server remains local. No messaging/outreach, paid service purchase, or account/payment integration was authorized or performed. Do not deploy the local vulnerable server publicly.
+
+
+## Learner feedback that must survive
 
 The user reported that the first IDOR challenge felt impossible because Chrome's Network list did not let them edit the request. They also worried that Network exposed HTML and JavaScript files. The original API was solvable, but the UX did not make the method sufficiently clear. Do not dismiss this as user error.
 
@@ -63,32 +79,8 @@ Chrome verification was updated to solve the first lab through this editor, incl
 
 Do not attempt to hide browser JavaScript as a security fix. Expected flags, private database files, and server source must stay outside the static directory. Hints, lesson explanations, routes, and XP values are intentionally visible frontend content.
 
-## 5. Architecture and file ownership
 
-```text
-server/server.js              Express app factory, host/origin checks, static files,
-                              submit-flag and reset-lab endpoints, loopback listener
-server/flags.js               Four expected flags and XP values
-server/database/seed.js       Seed function, CLI entrypoint, absolute database path
-server/database/lab.db        Generated fake SQLite data; ignored by Git
-server/routes/idor.js         Deliberately absent ownership checks; bound ID values
-server/routes/sqli.js         Search worker lifecycle, limits, result flag detection
-server/routes/search-worker.js Read-only SQLite SELECT with intentionally mixed input
-public/index.html            Landing page
-public/challenges.html       Challenge list and reset progress
-public/lab.html              Shared mission/shop layout, guide, completion dialog
-public/js/app.js             Lesson definitions, API helper, navigation, progress UI
-public/js/labs.js            Shop interactions, request editor, hints, flag submission
-public/js/progress.js        localStorage state, hint counts, stars, duplicate XP logic
-public/css/style.css         Responsive design and request editor styles
-public/favicon.svg           Local brand icon
-tests/app.test.js            Ten automated server tests with a temporary database
-package.json / package-lock.json Runtime metadata, scripts, locked dependencies
-```
-
-Only Express is an installed runtime dependency. SQLite is provided by Node's `node:sqlite` module. No bundler or frontend build is used. `type: module` enables ES modules. The app uses no remote fonts or images and needs no internet after dependencies are installed.
-
-## 6. Routes, data, and challenge behavior
+## Lab routes, fake data and maintainer-only solutions
 
 | Route | Behavior |
 | --- | --- |
@@ -117,9 +109,10 @@ Maintainer-only solution reference below. These are fake educational answers, no
 
 The unsafe query is `SELECT id, name, price, hidden FROM products WHERE hidden = 0 AND name LIKE '%USER_INPUT%'`. Preserve this intentional teaching flaw inside its constrained training route. A parameterized example is provided in README and the completion explanations; replacing the lab query with it would break the exercise.
 
-## 7. Progress and learning model
 
-Storage key: `hacklab-mini-progress-v1`. Stored fields: completed challenge IDs, XP, per-challenge hint counts, and per-challenge stars. Reads filter known IDs and recalculate XP from unique completions. No server progress database exists.
+## Local learning progress
+
+Storage key: `hacklab-mini-progress-v1`. Stored fields: completed challenge IDs, XP, per-challenge hint counts, and per-challenge stars. Reads filter known IDs and recalculate XP from unique completions. This remains the learning-only record; community captures use a separate server record described above.
 
 - Total: 600 XP, four completions.
 - Three hints per challenge, revealed sequentially and saved.
@@ -132,33 +125,12 @@ Storage key: `hacklab-mini-progress-v1`. Stored fields: completed challenge IDs,
 
 Fixed flags and editable browser progress are sufficient for a local demo. They are not secure entitlement, payment, examination, or certificate mechanisms. Both SQL lessons share a database, so the final flag can be discovered early. There is no prerequisite lock or server record proving that a learner performed the exploit before submitting its known flag.
 
-## 8. Security boundaries that must survive future edits
 
-This application intentionally contains security vulnerabilities for local ethical hacking education. Do not expose the vulnerable lab server directly to the public Internet without proper isolation.
+## Design system
 
-- Bind to `127.0.0.1`, never silently change to `0.0.0.0` for convenience.
-- Allowed Host headers are localhost/127.0.0.1 with optional port. Reject unexpected origins and `Sec-Fetch-Site: cross-site`. No permissive CORS.
-- Serve only `public/`. Never serve the project root, database, tests, this handoff, environment files, or server source.
-- Keep CSP restricted to local resources; use textContent for returned data to avoid introducing an unrelated HTML injection flaw.
-- No real user/customer data, credentials, secrets, uploads, command execution from input, command injection, external-target tools, or admin functionality.
-- SQL workers open only the fake SQLite database read-only, with extensions disabled. Authorizer allows SELECT, reads of products/secret_notes/schema, and a small safe function list. Other tables, attachment, writes, PRAGMAs, and recursive queries are denied.
-- Search limits: 300 input characters, 30 returned rows, four concurrent workers, 1.5-second timeout, 32 MB V8 old-generation limit. This memory setting is not a whole-process native SQLite memory cap. Workers share the server's OS process and do not constitute an OS/container sandbox.
-- Flag validation uses server-held expected strings, length checks, and timing-safe comparison. No intentionally unsafe SQL in flag validation or reset configuration.
-- Unsafe teaching code must retain its warning comments. Secure illustrative examples should remain clearly labeled.
+Palette: graphite #242a2b, panel #2e3637, warm white #f3f5ef, petrol #193e42, signal yellow #f0cc57 and pale teal #8fcac4. The fake shop remains light to distinguish it from the training controls. The signature element is the numbered founding credential with a flag mark and yellow edge. Display: Bahnschrift/Arial Narrow/Segoe UI; body: Segoe UI/Arial; utility: Consolas/Courier New. All assets/fonts work locally. Preserve visible focus, labels, live feedback, textContent rendering, accessible native dialog, mobile stacking and reduced motion.
 
-The user subsequently authorized GitHub publishing and Netlify deployment. Only the controlled online simulation is public; the intentionally vulnerable Express/SQLite server remains local. No messaging/outreach, paid service purchase, or account/payment integration was authorized or performed. Do not deploy the local vulnerable server publicly.
-
-## 9. Design system and UX constraints
-
-Quiet navy training dashboard with a pale sage fake shop, creating a visible boundary between mission and target. The signature home illustration is a CSS order receipt/keyboard with a local GET request and investigation note. No external bitmap assets are required.
-
-CSS tokens: background `#0c1420`, surface `#131f2e`, raised `#19293b`, border `#2a3a4e`, text `#edf3fb`, muted `#9baec4`, blue `#a9c7ff`, mint `#a5dfc5`, amber `#e8c48b`, shop `#edf0ee`, shop ink `#203438`.
-
-Fonts: Trebuchet MS/Segoe UI display, Segoe UI/Arial body, Consolas/Courier New utility. Desktop missions sit left of the shop; mobile stacks them. Maintain focus indicators, semantic forms/labels, skip links, live feedback, reduced-motion support, and native accessible completion dialog behavior.
-
-Do not introduce neon clutter, long jargon-heavy copy, unnecessary dashboards, or a design framework. The user values usability over how much code is hidden or how technically advanced the lab appears.
-
-## 10. Setup and maintenance commands
+## Setup and maintenance
 
 Requires Node.js 24.14+; tested with 24.18.0 on Windows. npm is included with Node. Node 24's SQLite authorizer is required.
 
@@ -175,72 +147,32 @@ To change port when needed in PowerShell: `$env:PORT = "3001"`, then `npm start`
 
 The original dependency download required a network sandbox escalation; it succeeded and reported zero known dependency vulnerabilities at that time. This is historical, not a current audit guarantee.
 
-## 11. Verification evidence and reproducibility
 
-Recorded on 12 September 2026, after the request editor fix:
+## Verification and reproducibility
 
-- `npm test`: 10/10 passing; covers pages/assets, private path blocking, both IDOR conditions, SQL solutions, wrong/correct flags, unrelated SQL access denial, stacked-statement non-destruction, reset/seed, host/origin checks, and no frontend answer strings.
-- Automated headless Chrome: all four challenges, incorrect flag feedback, correct completion, hint persistence, 3/2/1 stars, duplicate XP prevention, Reset lab preserving XP, 600 XP completion, refresh persistence, Reset progress persistence, invalid lab navigation, and no uncaught JS errors.
-- First lab's updated test uses the real page editor, checks a missing order, then obtains and submits Bob's flag.
-- Responsive overflow checks at 390px for home, challenge list, first IDOR, profile, and SQL lab. Desktop screenshots inspected at 1440px. Screenshot inspection was not a comprehensive accessibility audit.
-- `npm run seed` and `npm start` succeeded during the initial implementation.
+13 September 2026: 22 Node tests passed, including original local and simulated online exercises and five community tests. The conditional-write test uses a racing fake store; it verifies retry logic, not live Netlify storage. Online asset build passed with no expected flags in dist/. The Netlify function also bundled successfully with esbuild; a sandbox directory-read restriction required an approved local packaging check. Headless Chrome used a separate temporary database and fresh browser context: four correct captures (first IDOR through the request editor; profile through API retrieval; both SQL challenges through search UI), personal rank in the completion dialog, handle save, founding #001, PNG download, launch consent and reservation, reload persistence, and zero uncaught page errors. Home/labs/community/first lab had no horizontal overflow at 390px. Desktop and mobile community screenshots were inspected. This is not a complete accessibility audit.
 
-Browser harness is workspace-only: `work/browser-test.cjs`. It imports Playwright from `C:/Users/Umer/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright` and launches Chrome from `C:/Program Files/Google/Chrome/Application/chrome.exe`. It is not part of npm test or the distributable ZIP and is not portable without changing these machine-specific paths. It expects an already-running local server and uses its own fresh browser context, but its Reset lab steps DO reset the shared fake database. Coordinate before rerunning against an active learner.
+Browser harness and screenshots are in the active workspace `work/`; no test profiles or emails were written to the project database or production. Original 12 September evidence: 17 tests; all four Chrome flows, hints/stars/XP/reset behavior, private asset checks, missing-order UX, host/origin checks, and controlled online simulation. Firefox, other OSes, actual beginner DevTools usability, full keyboard/screen-reader coverage, load testing, resource-exhaustion hardening, checkout and revenue remain unverified. Historical dependency audit findings were zero production and five high development-only Netlify image-tooling findings; do not treat those as a current security audit.
 
-Evidence images are in workspace `work/`: `home-desktop.png`, `labs-desktop.png`, `lab-desktop.png`, `completion.png`, `lab-mobile.png`. These are test artifacts, not app assets. The mobile screenshot may capture an in-flight initial search; overflow checks passed but that image alone does not prove final search results. Some screenshots predate the editor fix; rely on the updated test record for that interaction.
+## GitHub and online deployment history
 
-Unverified: Firefox, other operating systems, offline install, real novice completion after the fix, full keyboard/screen-reader coverage, load testing, adversarial resource-exhaustion hardening, checkout, revenue. Production hosting and key live routes were verified on 12 September 2026, but do not convert that point-in-time check into a permanent service-health claim or a full security audit.
+Private repository: https://github.com/micki1234/hacklab-mini.git. Local main tracks origin/main. Baseline inspected for this task: eec45e8 (Update local project path); working tree was clean. Initial commit 00d26cc was pushed 12 September. The repository uses micki1234's noreply identity; no token is embedded in the remote or files.
 
-## 12. Next priorities and safe next-agent workflow
+Netlify project `hacklab-mini-micki1234`, team `micky4you2`, site ID `0ada5f3b-f59e-4333-a73e-5444ccc453da`. Historical primary URL: https://hacklab-mini-micki1234.netlify.app. Manual deployment 6aa56858983dd2e5361fe952 and Git-triggered deployment 6aa5691f8dda57b0ae139cd8 (143499f) succeeded on 12 September 2026. Home, labs, profile, edition API, IDOR/BOLA and both simulated SQL paths were checked then. Those observations are not present service-health claims.
 
-1. Read the latest user request. This handoff does not itself request further product changes.
-2. Inspect applicable instructions, working files, and any new version-control changes. Preserve unrelated work and learner progress.
-3. For a new functional task, inspect only relevant files and verify the known local service before deciding whether to start another instance. For documentation-only work, do not inspect or mutate runtime state unnecessarily.
-4. Prioritize the next actual learner sticking point. Ask the user to try the corrected first lab; do not infer that their complaint is resolved solely from automated tests.
-5. If editing a lab, verify the complete learner path using that UI, not just API responses. Preserve private file/flag checks and run appropriate existing tests.
-6. Update README/VALIDATION and this handoff when behavior changes. Keep evidence dates and limitations explicit.
-7. Rebuild `outputs/hacklab-mini.zip` from server, public, tests, package files, docs, and .gitignore after deliverable changes. Exclude node_modules, logs, workspace scripts, caches, and unrelated files. The ZIP currently includes the fake lab.db, which can be reseeded. Include this handoff outside public/; it contains solution spoilers.
+Netlify builds main with `npm run build:online`, publishes dist and deploys netlify/functions. Only public/ is copied by scripts/build-online.js; flag scanning must remain. Local .netlify/state.json is ignored. Public SQL is parsed against a limited grammar, never executed. Original online reset remains stateless for the fake shop; community persistence is separate.
 
-Proposed business sequence, not authorized implementation: observe a small beginner group, fix setup and hint problems, test demand for a downloadable extra challenge pack or workshop, and only then consider checkout. Real vulnerable hosted labs require per-learner disposable isolation and a separate secure account/payment system. Avoid expanding into subscriptions, certificates, or a large catalog without demonstrated demand and a user request.
+Prior user authorization covered GitHub publishing and Netlify deployment of the controlled simulation only. It did not authorize publishing the vulnerable Express server, outreach, paid purchases, accounts or payments. The implementation phase did not push or deploy. The user subsequently explicitly authorized pushing main and its automatic Netlify deployment. Review changes before future publishing. Never force-push or overwrite unrelated work. If Git reports dubious ownership, the verified narrow workaround is `git -c safe.directory=D:/projects/hacklab-mini ...`; never add a global wildcard. Prior network pushes used credential.interactive=never and a sandbox escalation.
 
-## 13. Handoff maintenance note
+## Safe next-agent workflow
 
-This file was newly created, so there is no overwritten prior handoff and no backup was necessary. The operational-handoff-maintainer skill was applied. Later updates added the verified GitHub and Netlify operational state described below. Test evidence is dated so future maintainers can distinguish point-in-time verification from current health.
+1. Read the active user request, this handoff and applicable AGENTS.md; inspect version-control status and preserve unrelated edits. No applicable AGENTS.md was found in this task's checked ancestry/project.
+2. Keep implementation, enabled configuration, local verification and production verification distinct. Do not assume an old local process is still running; inspect a known service before starting one. Never stop an unknown process. Documentation-only work must not seed, connect, start, stop, deploy or mutate runtime state.
+3. Test edited learner paths through the UI and preserve server/private-file checks. Use separate temporary databases; never reset an active learner's shop to run a test. Do not print private community data or secrets.
+4. For online changes, validate function packaging, referral routing, cookies and real storage in an isolated environment. Do not send launch emails without explicit authorization; building collection does not authorize outreach.
+5. Update README, VALIDATION and this record with dates and concrete limits. Before replacing this handoff, preserve a unique adjacent backup or a clearly recoverable version-control copy under project instructions.
+6. Rebuild the source ZIP excluding node_modules, .git, .netlify, dist, logs, generated databases, private community data and backups. Do not use an obsolete ZIP as the current source.
 
-## 14. GitHub publishing follow-up — 12 September 2026
+## Handoff maintenance record
 
-The user explicitly asked to push this lab to GitHub and later asked Codex to complete the Netlify deployment. A new private repository was created under the connected account: https://github.com/micki1234/hacklab-mini. Tracked source and documentation files were pushed to `main`; node_modules, generated SQLite database files, `.env`, and logs are excluded. Netlify is now linked to this repository for automatic deploys from `main`.
-
-The local repository's author identity is micki1234 with GitHub's account-specific noreply address. No authentication token is embedded in the remote or project files. Normal future updates, from the project root:
-
-```sh
-git status --short
-git add <explicit changed files>
-git commit -m "Describe the change"
-git push origin main
-```
-
-Review the selected changes before committing. Never force-push or replace unrelated work by default. The desktop sandbox initially blocked network access, and elevated Git detected ownership by the sandbox account. The successful push used a per-command safe.directory exception for this exact project path and credential.interactive=never. No global safe-directory wildcard was added. Reuse that narrow exception only if the same verified ownership issue recurs.
-
-The original local app starts a long-running Express listener, uses a local SQLite file and Node worker threads, and rejects non-local Host headers. Netlify uses a separate controlled simulation in `netlify/functions/lab.mts`; do not expose or port the real vulnerable query to public serverless execution.
-
-## 15. Netlify online edition — 12 September 2026
-
-The user authorized adapting and deploying the project to Netlify. A project named `hacklab-mini-micki1234` was created under team `micky4you2`; its site ID is `0ada5f3b-f59e-4333-a73e-5444ccc453da` and its live primary URL is `https://hacklab-mini-micki1234.netlify.app`.
-
-Implemented files:
-
-- `netlify.toml`: builds `dist/`, routes `/profile`, deploys `netlify/functions`, and applies browser security headers.
-- `scripts/build-online.js`: copies only `public/` into `dist/`, changes labels to “Online simulation,” and fails if an expected flag appears in a browser asset.
-- `public/js/edition.js`: build-time edition switch. Local is false; generated online file is true.
-- `netlify/functions/lab.mts`: one modern Netlify Function for `/api/*`; static fake orders/profiles/products, stateless reset, server-side flags, request bounds, and a controlled SQL-learning parser.
-- `tests/online.test.js`: online route, simulation, flag, reset, origin, input, and header tests.
-
-The online SQL parser accepts literal searches; an OR equality form; and a four-column UNION SELECT from the named fake `secret_notes` table. It does not eval input, execute SQL, connect to a database, mutate state, or expose a general query engine. Unsupported SQL returns a learner-facing explanation. The UI and query guide clearly identify this as simulation.
-
-Recorded verification before deployment: all 17 Node tests passed (10 local plus 7 online); `npm run build:online` passed and verified no expected flags in `dist/`; the online edition ran through Netlify Dev at `http://localhost:8888`, and logs recorded successful completion flows for all four challenges. Production dependencies reported zero known vulnerabilities. Netlify CLI development-only dependencies reported five high findings in its image tooling chain; they are not runtime dependencies of the deployed site. Do not claim that this constitutes a production security audit.
-
-Production deployment was verified on 12 September 2026. Manual production deploy `6aa56858983dd2e5361fe952` completed successfully, and the home page, challenge list, first lab, profile route, edition API, both IDOR/BOLA targets, and both documented SQL solution paths returned successful live responses. Deploy logs: `https://app.netlify.com/projects/hacklab-mini-micki1234/deploys/6aa56858983dd2e5361fe952`.
-
-Continuous deployment was then linked through the Netlify dashboard to `github.com/micki1234/hacklab-mini`, branch `main`, with build command `npm run build:online`, publish directory `dist`, and functions directory `netlify/functions`. The first Git-triggered production deploy, `6aa5691f8dda57b0ae139cd8`, finished successfully from commit `143499f`; one function, one redirect rule, and one header rule were deployed without errors. Future pushes to `main` trigger production builds automatically. The local checkout remains linked in ignored `.netlify/state.json`.
-
+The operational-handoff-maintainer skill was applied. The full previous handoff was read; deployment chronology and repeated status sections were consolidated, while lab solutions, intentional-vulnerability boundaries, consent/outreach restrictions, learner feedback and verification caveats were retained. A dated adjacent backup is created before replacing the original. Current deliverable ZIP is in this task's outputs folder; the previous 12 September ZIP and screenshots are historical only.

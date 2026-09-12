@@ -17,7 +17,8 @@
     "test:online": "node --test tests/online.test.js"
   },
   "dependencies": {
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "@netlify/blobs": "^11.0.3"
   },
   "devDependencies": {
     "@netlify/functions": "^6.0.0",

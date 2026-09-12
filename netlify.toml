@@ -27,3 +27,8 @@
   framework = "#static"
   publish = "dist"
   port = 8888
+
+[[redirects]]
+  from = "/r/:handle"
+  to = "/community.html?ref=:handle"
+  status = 200

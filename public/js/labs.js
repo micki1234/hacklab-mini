@@ -8,6 +8,11 @@ if (!lesson) {
   document.getElementById('main').innerHTML = '<h1>That lab was not found.</h1><p>Choose one of the four training challenges.</p><a class="button primary" href="/challenges.html">Back to labs</a>';
 } else {
   const index = lessons.indexOf(lesson);
+  let sessionReady;
+  let referrer=null;
+  try { referrer=localStorage.getItem('hacklab-referrer'); } catch {}
+  const startSession = () => api('/api/community/start', {challengeId:id,referrer}).catch(() => null);
+  sessionReady=startSession();
   const byId = id => document.getElementById(id);
   const text = (id, value) => { byId(id).textContent = value; };
   document.title = `${lesson.name} — HackLab Mini`;
@@ -129,7 +134,9 @@ if (!lesson) {
     const submit = event.currentTarget.querySelector('button');
     submit.disabled = true;
     try {
-      const result = await api('/api/submit-flag', { challengeId: id, flag: byId('flag-input').value });
+      await sessionReady;
+      const session=await startSession();
+      const result = await api(session ? '/api/community/complete' : '/api/submit-flag', { challengeId: id, flag: byId('flag-input').value });
       if (!result.correct) { text('flag-feedback', 'Not quite. Copy the full flag, including FLAG{ and the closing }.'); return; }
       const completed = completeChallenge(id);
       text('flag-feedback', 'Correct flag. Lab complete!');
@@ -142,6 +149,11 @@ if (!lesson) {
       const next = lessons[index + 1];
       byId('next-lab').href = next ? labLink(next) : '/challenges.html';
       text('next-lab', next ? 'Next challenge ↗' : 'See your progress ↗');
+      if(result.me) {
+      const seconds=result.seconds;
+      text('capture-stats', `${result.me.handle} · Challenge ${String(index+1).padStart(2,'0')} · ${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')} · Rank #${result.me.rank} / ${result.total}`);
+      text('capture-next', result.me.founding ? `Founding Hacker #${String(result.me.founding).padStart(3,'0')} — download your badge` : result.me.completed===4 ? '2/2 tracks captured — reserve Mission #03 access' : 'View your rank and invite hackers');
+      } else { text('capture-stats','Flag captured. Community recording is unavailable; replay this challenge later to record your rank.'); text('capture-next','View community status'); }
       byId('completion').showModal();
     } catch (error) { text('flag-feedback', error.message); }
     finally { submit.disabled = false; }
