@@ -16,7 +16,7 @@ The user explicitly requested find-skills and frontend-design. Those skills were
 
 Project root on this machine:
 
-`C:\Users\Umer\Documents\Codex\2026-09-12\mak\outputs\hacklab-mini`
+`D:\projects\hacklab-mini`
 
 Workspace: `C:\Users\Umer\Documents\Codex\2026-09-12\mak`
 
@@ -163,7 +163,7 @@ Do not introduce neon clutter, long jargon-heavy copy, unnecessary dashboards, o
 Requires Node.js 24.14+; tested with 24.18.0 on Windows. npm is included with Node. Node 24's SQLite authorizer is required.
 
 ```powershell
-cd "C:\Users\Umer\Documents\Codex\2026-09-12\mak\outputs\hacklab-mini"
+cd "D:\projects\hacklab-mini"
 npm install
 npm run seed
 npm start
@@ -243,3 +243,4 @@ Recorded verification before deployment: all 17 Node tests passed (10 local plus
 Production deployment was verified on 12 September 2026. Manual production deploy `6aa56858983dd2e5361fe952` completed successfully, and the home page, challenge list, first lab, profile route, edition API, both IDOR/BOLA targets, and both documented SQL solution paths returned successful live responses. Deploy logs: `https://app.netlify.com/projects/hacklab-mini-micki1234/deploys/6aa56858983dd2e5361fe952`.
 
 Continuous deployment was then linked through the Netlify dashboard to `github.com/micki1234/hacklab-mini`, branch `main`, with build command `npm run build:online`, publish directory `dist`, and functions directory `netlify/functions`. The first Git-triggered production deploy, `6aa5691f8dda57b0ae139cd8`, finished successfully from commit `143499f`; one function, one redirect rule, and one header rule were deployed without errors. Future pushes to `main` trigger production builds automatically. The local checkout remains linked in ignored `.netlify/state.json`.
+
