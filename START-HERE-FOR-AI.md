@@ -32,7 +32,7 @@ Related project documents:
 - `VALIDATION.md`: recorded test evidence and limits.
 - `NEXT-STEPS.md`: proposed small business/product expansion sequence, not implemented features.
 
-A Git repository now exists at the project root. Its private remote is https://github.com/micki1234/hacklab-mini.git; main tracks origin/main. The first push succeeded on 12 September 2026 (initial commit 00d26cc). No applicable AGENTS.md was found in the checked filesystem ancestry. Recheck instructions and version-control status in a new environment.
+A Git repository now exists at the project root. Its private remote is https://github.com/micki1234/hacklab-mini.git; main tracks origin/main. The first push succeeded on 12 September 2026 (initial commit 00d26cc). Netlify continuous deployment is linked to this repository's `main` branch. No applicable AGENTS.md was found in the checked filesystem ancestry. Recheck instructions and version-control status in a new environment.
 
 ## 3. Status at handoff
 
@@ -40,7 +40,7 @@ A Git repository now exists at the project root. Its private remote is https://g
 
 **Live state not rechecked for this documentation task:** an `npm start` session was started earlier and reported `http://localhost:3000`. The user subsequently used the app and supplied a screenshot. Do not assume that process is still alive in a later task, or that an old tool session identifies a process you can stop. The handoff task did not start, stop, restart, seed, or connect to the app.
 
-**Online edition implemented and tested locally:** static browser assets plus a stateless Netlify Function preserve the four challenge flows. Public SQL input is parsed against a small documented simulation grammar and is never executed. The original Express/SQLite edition remains local.
+**Online edition live and verified:** `https://hacklab-mini-micki1234.netlify.app` serves static browser assets plus a stateless Netlify Function that preserves the four challenge flows. Public SQL input is parsed against a small documented simulation grammar and is never executed. The original Express/SQLite edition remains local. Netlify is connected to GitHub and builds the `main` branch automatically.
 
 **Not built or enabled:** accounts, authentication, payments, subscriptions, email collection, analytics, certificates, leaderboards, admin dashboard, or persistent multi-user state.
 
@@ -146,7 +146,7 @@ This application intentionally contains security vulnerabilities for local ethic
 - Flag validation uses server-held expected strings, length checks, and timing-safe comparison. No intentionally unsafe SQL in flag validation or reset configuration.
 - Unsafe teaching code must retain its warning comments. Secure illustrative examples should remain clearly labeled.
 
-No deployment, public data transmission, messaging/outreach, paid service purchase, or account/payment integration was authorized or performed by this handoff request. Future requests may authorize work explicitly; preserve existing local-only scope until then. Do not confuse a discussion of monetization with authorization to publish this server.
+The user subsequently authorized GitHub publishing and Netlify deployment. Only the controlled online simulation is public; the intentionally vulnerable Express/SQLite server remains local. No messaging/outreach, paid service purchase, or account/payment integration was authorized or performed. Do not deploy the local vulnerable server publicly.
 
 ## 9. Design system and UX constraints
 
@@ -189,7 +189,7 @@ Browser harness is workspace-only: `work/browser-test.cjs`. It imports Playwrigh
 
 Evidence images are in workspace `work/`: `home-desktop.png`, `labs-desktop.png`, `lab-desktop.png`, `completion.png`, `lab-mobile.png`. These are test artifacts, not app assets. The mobile screenshot may capture an in-flight initial search; overflow checks passed but that image alone does not prove final search results. Some screenshots predate the editor fix; rely on the updated test record for that interaction.
 
-Unverified: Firefox, other operating systems, offline install, real novice completion after the fix, full keyboard/screen-reader coverage, load testing, adversarial resource-exhaustion hardening, production hosting, checkout, revenue. Do not convert earlier test passes into claims of current service health or a full security audit.
+Unverified: Firefox, other operating systems, offline install, real novice completion after the fix, full keyboard/screen-reader coverage, load testing, adversarial resource-exhaustion hardening, checkout, revenue. Production hosting and key live routes were verified on 12 September 2026, but do not convert that point-in-time check into a permanent service-health claim or a full security audit.
 
 ## 12. Next priorities and safe next-agent workflow
 
@@ -205,11 +205,11 @@ Proposed business sequence, not authorized implementation: observe a small begin
 
 ## 13. Handoff maintenance note
 
-This file was newly created, so there is no overwritten prior handoff and no backup was necessary. The operational-handoff-maintainer skill was applied. This task changed documentation and packaging only; test results above are carried forward from the previous implementation turns, not newly executed during handoff creation. No service health or deployment claim is made by this update.
+This file was newly created, so there is no overwritten prior handoff and no backup was necessary. The operational-handoff-maintainer skill was applied. Later updates added the verified GitHub and Netlify operational state described below. Test evidence is dated so future maintainers can distinguish point-in-time verification from current health.
 
 ## 14. GitHub publishing follow-up — 12 September 2026
 
-The user explicitly asked to push this lab to GitHub, intending to connect it to Netlify themselves. A new private repository was created under the connected account: https://github.com/micki1234/hacklab-mini. All 22 tracked source/documentation files were pushed to main; node_modules, generated SQLite database files, .env, and logs are excluded. No Netlify deployment or integration was performed. This new authorization supersedes the earlier absence of GitHub publishing authorization; it does not imply that public deployment was performed or that the app is Netlify-ready.
+The user explicitly asked to push this lab to GitHub and later asked Codex to complete the Netlify deployment. A new private repository was created under the connected account: https://github.com/micki1234/hacklab-mini. Tracked source and documentation files were pushed to `main`; node_modules, generated SQLite database files, `.env`, and logs are excluded. Netlify is now linked to this repository for automatic deploys from `main`.
 
 The local repository's author identity is micki1234 with GitHub's account-specific noreply address. No authentication token is embedded in the remote or project files. Normal future updates, from the project root:
 
@@ -226,7 +226,7 @@ The original local app starts a long-running Express listener, uses a local SQLi
 
 ## 15. Netlify online edition — 12 September 2026
 
-The user authorized adapting and deploying the project to Netlify. A project named `hacklab-mini-micki1234` was created under team `micky4you2`; its site ID is `0ada5f3b-f59e-4333-a73e-5444ccc453da` and expected primary URL is `https://hacklab-mini-micki1234.netlify.app` after a successful production deploy.
+The user authorized adapting and deploying the project to Netlify. A project named `hacklab-mini-micki1234` was created under team `micky4you2`; its site ID is `0ada5f3b-f59e-4333-a73e-5444ccc453da` and its live primary URL is `https://hacklab-mini-micki1234.netlify.app`.
 
 Implemented files:
 
@@ -240,4 +240,6 @@ The online SQL parser accepts literal searches; an OR equality form; and a four-
 
 Recorded verification before deployment: all 17 Node tests passed (10 local plus 7 online); `npm run build:online` passed and verified no expected flags in `dist/`; the online edition ran through Netlify Dev at `http://localhost:8888`, and logs recorded successful completion flows for all four challenges. Production dependencies reported zero known vulnerabilities. Netlify CLI development-only dependencies reported five high findings in its image tooling chain; they are not runtime dependencies of the deployed site. Do not claim that this constitutes a production security audit.
 
-Deployment state at the time this paragraph was written: the Netlify project exists and the local checkout is linked in ignored `.netlify/state.json`. A draft deployment command was started but did not return a completed URL before this documentation update. Verify the current deploy through Netlify before describing the site as live. GitHub continuous deployment also remains to be verified; a manual push alone does not prove Netlify is watching the repository.
+Production deployment was verified on 12 September 2026. Manual production deploy `6aa56858983dd2e5361fe952` completed successfully, and the home page, challenge list, first lab, profile route, edition API, both IDOR/BOLA targets, and both documented SQL solution paths returned successful live responses. Deploy logs: `https://app.netlify.com/projects/hacklab-mini-micki1234/deploys/6aa56858983dd2e5361fe952`.
+
+Continuous deployment was then linked through the Netlify dashboard to `github.com/micki1234/hacklab-mini`, branch `main`, with build command `npm run build:online`, publish directory `dist`, and functions directory `netlify/functions`. The first Git-triggered production deploy, `6aa5691f8dda57b0ae139cd8`, finished successfully from commit `143499f`; one function, one redirect rule, and one header rule were deployed without errors. Future pushes to `main` trigger production builds automatically. The local checkout remains linked in ignored `.netlify/state.json`.
