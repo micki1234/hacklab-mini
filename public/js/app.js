@@ -1,3 +1,4 @@
+import { isSimulated } from './edition.js';
 import { readProgress, resetProgress } from './progress.js';
 
 export const lessons = [
@@ -31,9 +32,17 @@ export async function api(url, body) {
   let response;
   try { response = await fetch(url, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
   catch { throw new Error('Cannot reach the lab. Check that the app is running, then try again.'); }
-  const result = await response.json();
+  let result;
+  try { result = await response.json(); }
+  catch { throw new Error('The lab service is unavailable. Reload the page and try again.'); }
   if (!response.ok) throw new Error(result.error || 'The request did not work. Try again.');
   return result;
+}
+if (isSimulated) {
+  lessons[2].why = 'You simulated what happens when an app puts your text inside a SQL command.';
+  lessons[3].why = 'You simulated how SQL injection can expose information the app did not mean to show.';
+  lessons[2].hints[1] = 'Open the query guide. This simulation supports OR with a number or text equality check.';
+  lessons[3].hints[0] = 'The online shop simulates a database query. No real database is connected.';
 }
 function updateProgress() {
   const progress = readProgress();

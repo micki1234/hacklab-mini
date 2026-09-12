@@ -40,7 +40,9 @@ A Git repository now exists at the project root. Its private remote is https://g
 
 **Live state not rechecked for this documentation task:** an `npm start` session was started earlier and reported `http://localhost:3000`. The user subsequently used the app and supplied a screenshot. Do not assume that process is still alive in a later task, or that an old tool session identifies a process you can stop. The handoff task did not start, stop, restart, seed, or connect to the app.
 
-**Not built or enabled:** public hosting, remote environments, accounts, authentication, payments, subscriptions, email collection, analytics, certificates, leaderboards, admin dashboard, or multi-user isolation. The local app is not a production hosted platform.
+**Online edition implemented and tested locally:** static browser assets plus a stateless Netlify Function preserve the four challenge flows. Public SQL input is parsed against a small documented simulation grammar and is never executed. The original Express/SQLite edition remains local.
+
+**Not built or enabled:** accounts, authentication, payments, subscriptions, email collection, analytics, certificates, leaderboards, admin dashboard, or persistent multi-user state.
 
 ## 4. Important user feedback and latest fix
 
@@ -199,7 +201,7 @@ Unverified: Firefox, other operating systems, offline install, real novice compl
 6. Update README/VALIDATION and this handoff when behavior changes. Keep evidence dates and limitations explicit.
 7. Rebuild `outputs/hacklab-mini.zip` from server, public, tests, package files, docs, and .gitignore after deliverable changes. Exclude node_modules, logs, workspace scripts, caches, and unrelated files. The ZIP currently includes the fake lab.db, which can be reseeded. Include this handoff outside public/; it contains solution spoilers.
 
-Proposed business sequence, not authorized implementation: observe a small beginner group, fix setup and hint problems, test demand for a downloadable extra challenge pack or workshop, and only then consider checkout. Public online labs require per-learner disposable isolation and a separate secure account/payment system. Avoid expanding into subscriptions, certificates, or a large catalog without demonstrated demand and a user request.
+Proposed business sequence, not authorized implementation: observe a small beginner group, fix setup and hint problems, test demand for a downloadable extra challenge pack or workshop, and only then consider checkout. Real vulnerable hosted labs require per-learner disposable isolation and a separate secure account/payment system. Avoid expanding into subscriptions, certificates, or a large catalog without demonstrated demand and a user request.
 
 ## 13. Handoff maintenance note
 
@@ -220,4 +222,22 @@ git push origin main
 
 Review the selected changes before committing. Never force-push or replace unrelated work by default. The desktop sandbox initially blocked network access, and elevated Git detected ownership by the sandbox account. The successful push used a per-command safe.directory exception for this exact project path and credential.interactive=never. No global safe-directory wildcard was added. Reuse that narrow exception only if the same verified ownership issue recurs.
 
-Netlify reminder: the current app starts a long-running Express listener, uses a local SQLite file and Node worker threads, and rejects non-local Host headers. A simple static import of public/ cannot execute its API routes. Do not tell the user that GitHub connection alone makes all labs work on Netlify. Supporting that hosting target requires a separately tested adaptation and an appropriate isolation design; no such change was made in this publishing task.
+The original local app starts a long-running Express listener, uses a local SQLite file and Node worker threads, and rejects non-local Host headers. Netlify uses a separate controlled simulation in `netlify/functions/lab.mts`; do not expose or port the real vulnerable query to public serverless execution.
+
+## 15. Netlify online edition — 12 September 2026
+
+The user authorized adapting and deploying the project to Netlify. A project named `hacklab-mini-micki1234` was created under team `micky4you2`; its site ID is `0ada5f3b-f59e-4333-a73e-5444ccc453da` and expected primary URL is `https://hacklab-mini-micki1234.netlify.app` after a successful production deploy.
+
+Implemented files:
+
+- `netlify.toml`: builds `dist/`, routes `/profile`, deploys `netlify/functions`, and applies browser security headers.
+- `scripts/build-online.js`: copies only `public/` into `dist/`, changes labels to “Online simulation,” and fails if an expected flag appears in a browser asset.
+- `public/js/edition.js`: build-time edition switch. Local is false; generated online file is true.
+- `netlify/functions/lab.mts`: one modern Netlify Function for `/api/*`; static fake orders/profiles/products, stateless reset, server-side flags, request bounds, and a controlled SQL-learning parser.
+- `tests/online.test.js`: online route, simulation, flag, reset, origin, input, and header tests.
+
+The online SQL parser accepts literal searches; an OR equality form; and a four-column UNION SELECT from the named fake `secret_notes` table. It does not eval input, execute SQL, connect to a database, mutate state, or expose a general query engine. Unsupported SQL returns a learner-facing explanation. The UI and query guide clearly identify this as simulation.
+
+Recorded verification before deployment: all 17 Node tests passed (10 local plus 7 online); `npm run build:online` passed and verified no expected flags in `dist/`; the online edition ran through Netlify Dev at `http://localhost:8888`, and logs recorded successful completion flows for all four challenges. Production dependencies reported zero known vulnerabilities. Netlify CLI development-only dependencies reported five high findings in its image tooling chain; they are not runtime dependencies of the deployed site. Do not claim that this constitutes a production security audit.
+
+Deployment state at the time this paragraph was written: the Netlify project exists and the local checkout is linked in ignored `.netlify/state.json`. A draft deployment command was started but did not return a completed URL before this documentation update. Verify the current deploy through Netlify before describing the site as live. GitHub continuous deployment also remains to be verified; a manual push alone does not prove Netlify is watching the repository.

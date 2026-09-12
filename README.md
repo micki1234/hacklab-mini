@@ -146,3 +146,17 @@ Click View order, then use Request practice to change the order number and click
 The project is saved in the private repository https://github.com/micki1234/hacklab-mini on the `main` branch. After reviewing and committing future changes, `git push origin main` updates that same repository.
 
 **Netlify is not configured.** This app uses a running Express server and a local SQLite database. Publishing only `public/` does not provide the API routes, and importing this repository into Netlify does not automatically convert the backend. The repository push is complete; online hosting needs a separate adaptation and testing step.
+
+## Online Netlify edition
+
+The repository now includes a Netlify-compatible online edition. It preserves the four challenges and learner experience while replacing public SQL execution with a controlled simulation. The local Express/SQLite edition remains available through `npm start`.
+
+```sh
+npm run build:online
+npm run test:online
+npm run dev:online
+```
+
+Netlify configuration lives in `netlify.toml`. Static browser files are built into ignored `dist/`, and one serverless function serves `/api/*`. The generated online pages clearly state that the SQL exercises are simulated and no real database is exposed.
+
+The Netlify project is `hacklab-mini-micki1234`, with project ID `0ada5f3b-f59e-4333-a73e-5444ccc453da`. Connecting the GitHub repository to that project enables automatic deployment after future pushes to `main`.
