@@ -140,3 +140,9 @@ See `VALIDATION.md` for what was tested and `NEXT-STEPS.md` for a deliberately s
 
 ### Changing requests in the first lab
 Click View order, then use Request practice to change the order number and click Send request. You can also open the local request in a new tab and edit the number in the address bar. For the profile lab, copy the Request URL from Network → Headers into a new tab before changing its user number. HTML, CSS, and browser JavaScript are public by design; expected flags and server source are not served.
+
+## GitHub and future updates
+
+The project is saved in the private repository https://github.com/micki1234/hacklab-mini on the `main` branch. After reviewing and committing future changes, `git push origin main` updates that same repository.
+
+**Netlify is not configured.** This app uses a running Express server and a local SQLite database. Publishing only `public/` does not provide the API routes, and importing this repository into Netlify does not automatically convert the backend. The repository push is complete; online hosting needs a separate adaptation and testing step.

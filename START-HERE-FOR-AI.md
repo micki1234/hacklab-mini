@@ -32,7 +32,7 @@ Related project documents:
 - `VALIDATION.md`: recorded test evidence and limits.
 - `NEXT-STEPS.md`: proposed small business/product expansion sequence, not implemented features.
 
-No Git repository was found during this handoff task. No applicable AGENTS.md was found in the checked filesystem ancestry. Recheck instructions and version-control status in a new environment.
+A Git repository now exists at the project root. Its private remote is https://github.com/micki1234/hacklab-mini.git; main tracks origin/main. The first push succeeded on 12 September 2026 (initial commit 00d26cc). No applicable AGENTS.md was found in the checked filesystem ancestry. Recheck instructions and version-control status in a new environment.
 
 ## 3. Status at handoff
 
@@ -204,3 +204,20 @@ Proposed business sequence, not authorized implementation: observe a small begin
 ## 13. Handoff maintenance note
 
 This file was newly created, so there is no overwritten prior handoff and no backup was necessary. The operational-handoff-maintainer skill was applied. This task changed documentation and packaging only; test results above are carried forward from the previous implementation turns, not newly executed during handoff creation. No service health or deployment claim is made by this update.
+
+## 14. GitHub publishing follow-up — 12 September 2026
+
+The user explicitly asked to push this lab to GitHub, intending to connect it to Netlify themselves. A new private repository was created under the connected account: https://github.com/micki1234/hacklab-mini. All 22 tracked source/documentation files were pushed to main; node_modules, generated SQLite database files, .env, and logs are excluded. No Netlify deployment or integration was performed. This new authorization supersedes the earlier absence of GitHub publishing authorization; it does not imply that public deployment was performed or that the app is Netlify-ready.
+
+The local repository's author identity is micki1234 with GitHub's account-specific noreply address. No authentication token is embedded in the remote or project files. Normal future updates, from the project root:
+
+```sh
+git status --short
+git add <explicit changed files>
+git commit -m "Describe the change"
+git push origin main
+```
+
+Review the selected changes before committing. Never force-push or replace unrelated work by default. The desktop sandbox initially blocked network access, and elevated Git detected ownership by the sandbox account. The successful push used a per-command safe.directory exception for this exact project path and credential.interactive=never. No global safe-directory wildcard was added. Reuse that narrow exception only if the same verified ownership issue recurs.
+
+Netlify reminder: the current app starts a long-running Express listener, uses a local SQLite file and Node worker threads, and rejects non-local Host headers. A simple static import of public/ cannot execute its API routes. Do not tell the user that GitHub connection alone makes all labs work on Netlify. Supporting that hosting target requires a separately tested adaptation and an appropriate isolation design; no such change was made in this publishing task.
