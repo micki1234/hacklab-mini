@@ -5,10 +5,16 @@ let referral=ref;
 try { if(ref && /^[a-z][a-z0-9-]{2,23}$/.test(ref)) localStorage.setItem('hacklab-referrer',ref); referral=localStorage.getItem('hacklab-referrer'); } catch {}
 let data,view='leaderboard';
 const trackCount=me=>Number(['idor-1','idor-2'].every(id=>me.captures[id]))+Number(['sqli-1','sqli-2'].every(id=>me.captures[id]));
+function socialAnchor(player){
+  if(!player?.social)return null;
+  try{const url=new URL(player.social);if(url.protocol!=='https:')return null;}catch{return null;}
+  const link=document.createElement('a');link.className='social-link';link.href=player.social;link.target='_blank';link.rel='noopener noreferrer nofollow';link.textContent=`${player.handle} ↗`;link.setAttribute('aria-label',`${player.handle} social profile (opens in a new tab)`);return link;
+}
 function render(){
   const me=data.me;
   $('profile-handle').textContent=me.handle;
   $('handle').value=me.handle;
+  $('social-link').value=me.social || '';
   $('profile-completed').textContent=`${me.completed} / 4 completed`;
   $('profile-rank').textContent=me.rank ? `Rank #${me.rank} / ${data.total}` : 'Capture a flag to join the board';
   $('invite-count').textContent=me.invites;
@@ -36,13 +42,15 @@ function renderBoard(){
   rows.forEach((row,i)=>{
     const p=view==='firstSolvers' ? row.solver : row;
     const tr=document.createElement('tr'); if(p?.handle===data.me.handle)tr.className='is-me';
-    const values=[view==='firstSolvers' ? row.id.toUpperCase() : view==='founders' ? `#${String(p.founding).padStart(3,'0')}` : `#${i+1}`,p?.handle || 'Be the first to solve it',p ? `${p.completed}/4` : '—'];
-    values.forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});$('ranking-body').append(tr);
+    const rank=document.createElement('td');rank.textContent=view==='firstSolvers' ? row.id.toUpperCase() : view==='founders' ? `#${String(p.founding).padStart(3,'0')}` : `#${i+1}`;
+    const hacker=document.createElement('td'),link=socialAnchor(p);if(link)hacker.append(link);else hacker.textContent=p?.handle || 'Be the first to solve it';
+    const score=document.createElement('td');score.textContent=p ? `${p.completed}/4` : '—';tr.append(rank,hacker,score);$('ranking-body').append(tr);
   });
   if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=3;td.textContent=view==='founders' ? 'No founding badges claimed yet. Finish both tracks to begin the class.' : 'No captures yet. Your first flag could start the board.';tr.append(td);$('ranking-body').append(tr);}
 }
 async function action(form,status,path,body){const button=form.querySelector('button');button.disabled=true;$(status).textContent='Saving…';try{data=await api(path,body);render();$(status).textContent='Saved.';}catch(e){$(status).textContent=e.message;}finally{button.disabled=false;}}
 $('name-form').addEventListener('submit',e=>{e.preventDefault();action(e.currentTarget,'profile-status','/api/community/name',{handle:$('handle').value.trim()});});
+$('social-form').addEventListener('submit',e=>{e.preventDefault();action(e.currentTarget,'social-status','/api/community/social',{social:$('social-link').value.trim()});});
 $('launch-form').addEventListener('submit',e=>{e.preventDefault();action(e.currentTarget,'launch-feedback','/api/community/launch',{email:$('launch-email').value,consent:$('launch-consent').checked});});
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{view=button.dataset.view;document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderBoard();}));
 $('copy-invite').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('invite-link').value);$('invite-status').textContent='Invite link copied.';}catch{$('invite-link').select();$('invite-status').textContent='Select and copy the invite link above.';}});

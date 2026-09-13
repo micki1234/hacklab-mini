@@ -4,7 +4,16 @@ import { challenges } from './flags.js';
 const hash = value => createHash('sha256').update(value).digest('hex');
 const ids = Object.keys(challenges);
 const count = p => Object.keys(p.completed).length;
-const publicPlayer = p => ({ handle: p.handle, completed: count(p), founding: p.founding, finishedAt: Math.max(0, ...Object.values(p.completed).map(c => c.at)) });
+const publicPlayer = p => ({ handle: p.handle, social: p.social || null, completed: count(p), founding: p.founding, finishedAt: Math.max(0, ...Object.values(p.completed).map(c => c.at)) });
+const cleanSocial = value => {
+  if (typeof value !== 'string' || value.length > 200) throw new Error('Enter one HTTPS social profile link up to 200 characters.');
+  const input=value.trim();
+  if (!input) return null;
+  let url;
+  try { url=new URL(input); } catch { throw new Error('Enter a complete social link beginning with https://.'); }
+  if (url.protocol!=='https:' || url.username || url.password || !url.hostname || url.toString().length>200) throw new Error('Enter a complete HTTPS social profile link up to 200 characters.');
+  return url.toString();
+};
 export function snapshot(state, player) {
   const players = Object.values(state.players);
   const ranked = players.filter(count).sort((a,b) => count(b)-count(a) || publicPlayer(a).finishedAt-publicPlayer(b).finishedAt || a.handle.localeCompare(b.handle));
@@ -23,7 +32,7 @@ export function communityService(adapter) {
     const token = req.headers.get('cookie')?.match(/(?:^|;\s*)hacklab-player=([a-f0-9]{48})(?:;|$)/)?.[1];
     if (req.method==='GET' && action==='community') { const state = await adapter.read(); return respond(snapshot(state, token ? state.players[hash(token)] : null)); }
     if (req.method!=='POST') return respond({error:'Method not allowed.'},405);
-    if (!['start','complete','name','launch'].includes(action)) return respond({error:'Unknown community request.'},404);
+    if (!['start','complete','name','social','launch'].includes(action)) return respond({error:'Unknown community request.'},404);
     let body;
     try {
       if (!req.headers.get('content-type')?.startsWith('application/json')) throw Error();
@@ -52,6 +61,7 @@ export function communityService(adapter) {
           for(const p of Object.values(state.players)) if(p.referrer===player.handle) p.referrer=body.handle;
           player.handle=body.handle; player.named=true;
         }
+        if(action==='social') player.social=cleanSocial(body.social);
         if(action==='launch') {
           if(count(player)!==4) throw new Error('Complete both tracks before joining early access.');
           if(body.consent!==true || typeof body.email!=='string' || body.email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) throw new Error('Enter your email and agree to the Mission #03 launch notification.');

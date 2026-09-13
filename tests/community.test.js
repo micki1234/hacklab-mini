@@ -28,6 +28,8 @@ test('captures require session/start and valid flag, replay retains time and ran
 test('referrals credit only first capture; name uniqueness, private emails and launch gates',async()=>{
   const s=service(),a=harness(s),b=harness(s),d=harness(s),e=harness(s);
   await a('start',{});await a('name',{handle:'mick'});
+  assert.equal((await a('social',{social:'javascript:alert(1)'})).status,400);
+  assert.equal((await a('social',{social:'https://github.com/mick'})).me.social,'https://github.com/mick');
   await b('start',{referrer:'mick'});assert.equal((await a()).me.invites,0);
   await solve(b,'idor-1');await solve(b,'idor-2');assert.equal((await a()).me.invites,1);
   assert.equal((await b('name',{handle:'mick'})).status,400);
@@ -38,6 +40,8 @@ test('referrals credit only first capture; name uniqueness, private emails and l
   await e('start',{referrer:'mick'});await solve(e,'idor-1');assert.equal((await a()).me.inviteBadge,true);
   assert.equal((await a('launch',{email:'mick@example.com',consent:false})).status,400);
   assert.equal((await a('launch',{email:'mick@example.com',consent:true})).me.launchJoined,true);
+  assert.equal((await a()).leaderboard[0].social,'https://github.com/mick');
+  assert.equal((await a('social',{social:''})).me.social,null);
   assert.ok(!JSON.stringify(await a()).includes('mick@example.com'));
   assert.ok(!JSON.stringify(await b()).includes('referrer'));
   assert.equal((await a('start',{}, {origin:'https://evil.example'})).status,403);
