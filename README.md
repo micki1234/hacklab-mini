@@ -171,3 +171,12 @@ Choose your public handle once, then share `/r/your-handle`. A new browser profi
 Profiles use a browser cookie with no recovery/cross-device login. Launch emails require explicit consent and are never exposed on the board. Clearing local learning progress does not erase community records. Old localStorage completions must be replayed to earn a server-recorded rank. Fixed flags and browser identities do not prevent cheating or self-referrals from another browser.
 
 Local records use a separate SQLite file beside the fake shop database; it must never be published. Online records use `@netlify/blobs` with conditional saves. Shared state is capped at 5,000 profiles and is an MVP, not a production-scale anti-abuse system. See START-HERE-FOR-AI.md for deployment status, privacy and operational limits.
+
+
+## Cloudflare production hosting
+
+Live site: https://hacklab-mini.hacklab-mini.workers.dev
+
+Cloudflare Workers serves the controlled online simulation. D1 stores private community progress; vulnerable teaching queries never touch D1. Netlify automatic builds are stopped. Run `npm run dev:cloudflare` for local preview, `npm run db:cloudflare:local` to initialize the local database, and `npm run deploy:cloudflare` for an authorized deployment. D1's remote migration is `npm run db:cloudflare:remote`; use it only for an intended production migration.
+
+Cloudflare Git build configuration: main branch, build command `npm run build:online`, deploy command `npx wrangler deploy`. New deployments use the existing D1 binding in wrangler.jsonc. Do not publish non-production branches against production D1. The original Express edition stays local.

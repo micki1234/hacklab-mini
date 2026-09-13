@@ -7,3 +7,8 @@ server/database/*.db*
 .netlify/
 dist/
 test-results/
+
+.wrangler/
+.dev.vars
+.dev.vars.*
+START-HERE-FOR-AI.backup-*.md

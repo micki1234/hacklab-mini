@@ -14,14 +14,19 @@
     "test": "node --test tests/*.test.js",
     "build:online": "node scripts/build-online.js",
     "dev:online": "npm run build:online && netlify dev",
-    "test:online": "node --test tests/online.test.js"
+    "test:online": "node --test tests/online.test.js",
+    "dev:cloudflare": "npm run build:online && wrangler dev",
+    "deploy:cloudflare": "npm run build:online && wrangler deploy",
+    "db:cloudflare:local": "wrangler d1 migrations apply hacklab-community --local",
+    "db:cloudflare:remote": "wrangler d1 migrations apply hacklab-community --remote"
   },
   "dependencies": {
-    "express": "^5.1.0",
-    "@netlify/blobs": "^11.0.3"
+    "@netlify/blobs": "^11.0.3",
+    "express": "^5.1.0"
   },
   "devDependencies": {
     "@netlify/functions": "^6.0.0",
-    "netlify-cli": "^27.5.2"
+    "netlify-cli": "^27.5.2",
+    "wrangler": "^4.131.1"
   }
 }

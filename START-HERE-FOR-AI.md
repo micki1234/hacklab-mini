@@ -6,17 +6,30 @@ Last updated: 13 September 2026. Read this file and the active user request befo
 
 **Implemented and verified locally (13 September):** the four original exercises, a persistent community leaderboard, first-solvers view, first-100 founding badges with PNG download, credited referrals, a three-invite Trail Guide badge, and Mission #03 early-access reservation through two credited invites OR explicit launch-list consent. The graphite/petrol/yellow visual refresh spans existing pages and the new community page.
 
-**Publishing follow-up (13 September):** the user explicitly authorized committing and pushing these changes to main, triggering the linked Netlify production deployment. Deployment completion must be checked against the published commit; do not infer success from the push alone. No outreach is authorized.
+**Cloudflare migration (13 September):** the user explicitly requested Cloudflare hosting and disabling Netlify. Cloudflare OAuth login succeeded. The controlled online edition is live at https://hacklab-mini.hacklab-mini.workers.dev, Worker version a93e32bc-5d9c-472f-a1bd-d4dc558346f6. Home, community, profile, edition API, referral redirect and the production community read endpoint returned HTTP 200. Netlify's build_settings.stop_builds=true was independently read back from the API. The old Netlify site was not deleted. GitHub automatic Cloudflare builds are being configured; verify that connection before claiming future pushes deploy automatically. No paid plan, purchase, launch email or other outreach occurred.
 
-**Next priority:** exercise the online community flow in Netlify's isolated development storage, then verify on the intended deployment before describing shared persistence as live. Review abuse controls and retention before a broad launch. Sending launch emails requires explicit user authorization and a separately implemented sending/unsubscribe workflow.
+**Next priority:** finish and verify the Cloudflare GitHub build connection; use isolated local D1 storage for future full completion tests. Review abuse controls and retention before a broad launch. Sending launch emails requires explicit user authorization and a separately implemented sending/unsubscribe workflow.
 
 Project: `D:\projects\hacklab-mini`. Entry points: `/`, `/challenges.html`, `/community.html`, `/lab.html?challenge=idor-1`, and `/profile` (the original BOLA exercise, NOT the hacker profile). Hacker profiles are on `/community.html`. `/r/:handle` opens that page and captures referral attribution.
 
 ## Product and stack constraints
 
-Keep Node.js 24.14+, Express, built-in SQLite, vanilla HTML/CSS/JavaScript, and the controlled Netlify simulation. Do not replace the stack with a framework without user instruction. Beginners need simple goals, visible flag forms, hints and fix explanations. Keep all four exercises: two IDOR/BOLA and two SQLi challenges. The user's “both labs” is implemented as both complete tracks (all four exercises); Mission #03 is the future third track, not a replacement for existing challenge 03.
+Keep Node.js 24.14+, Express, built-in SQLite, vanilla HTML/CSS/JavaScript, and the controlled online simulation. Cloudflare Workers + D1 is now the production target; Netlify is a disabled legacy adapter. Do not replace the stack with a framework without user instruction. Beginners need simple goals, visible flag forms, hints and fix explanations. Keep all four exercises: two IDOR/BOLA and two SQLi challenges. The user's “both labs” is implemented as both complete tracks (all four exercises); Mission #03 is the future third track, not a replacement for existing challenge 03.
 
 No Kali Linux or account signup is required. Desktop is primary; preserve mobile access and Developer Tools guidance. Do not claim validated revenue, demand, pricing, novice usability, or secure certification.
+
+## Cloudflare deployment and storage
+
+- Account ID: `dd435177caa14bc531a389314525c013`; free Worker `hacklab-mini`; workers.dev subdomain `hacklab-mini.workers.dev`.
+- D1 database `hacklab-community`, ID `cc369508-4f68-4955-a060-8f2a17b6fcf7`, binding `DB`. Migration `cloudflare/migrations/0001_community.sql` was applied remotely to the new database. No old Netlify data was migrated; the blocked feature deployment had no verified production community records.
+- `wrangler.jsonc` defines Worker entrypoint `cloudflare/worker.js`, local-only public asset directory `dist`, nodejs_compat and tested compatibility date 2026-09-11. The 2026-09-13 date was rejected by the installed runtime, so do not advance it without testing.
+- `server/online-lab.mts` is the shared controlled training handler. Both Netlify and Cloudflare call it. Real vulnerable Express/SQLite code is not bundled or exposed.
+- `cloudflare/community.js` adapts the existing community service to bound, parameterized D1 queries. The singleton JSON record retains the MVP's 5,000-profile cap, adds a 1.5 MB serialized-state ceiling and uses revision-conditional updates with at most eight retries. This is small-MVP storage, not a normalized, high-throughput database design. D1 row revisions protect badge assignment from racing writes.
+- `cloudflare/worker.js` maps `/` to index.html and `/profile` to lab.html, redirects `/r/:handle`, forwards `/api/*` to the simulation/community handler and preserves security headers. Its asset binding serves only the generated public files. SQL challenge input is never sent to D1.
+- Commands: `npm run dev:cloudflare`, `npm run deploy:cloudflare`, `npm run db:cloudflare:local`, and `npm run db:cloudflare:remote`. Remote migration/deployment commands mutate production and require task authorization. Never apply local test cleanup remotely.
+- Wrangler OAuth credentials are maintained by the official CLI outside the project; never print or commit them. `.wrangler/`, `.dev.vars*`, databases and dated handoff backups are ignored.
+- Verification: 24 Node tests passed, adding Worker routing/security tests and D1 conditional-write concurrency tests. Wrangler local migration and deployment packaging passed. Local Cloudflare browser flow reached all four captures, founding badge download and launch reservation; it then caught a root-page 404, which was corrected and checked with HTTP and a routing regression test. Live production read checks passed without adding test captures, founding numbers or emails.
+- Netlify site ID `0ada5f3b-f59e-4333-a73e-5444ccc453da` is retained with automatic builds stopped. Prior commit 5b96a19 reached GitHub; its Netlify deployment 6aa5b09b8d4064000807b7b1 was skipped for account credit usage exceeded. Do not re-enable Netlify or change billing as a workaround without a new request.
 
 ## Community architecture and rules
 

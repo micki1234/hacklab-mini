@@ -1,0 +1,25 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "hacklab-mini",
+	"main": "cloudflare/worker.js",
+	"compatibility_date": "2026-09-11",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"workers_dev": true,
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS",
+		"run_worker_first": true,
+		"html_handling": "none",
+		"not_found_handling": "none"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "hacklab-community",
+			"migrations_dir": "cloudflare/migrations",
+			"database_id": "cc369508-4f68-4955-a060-8f2a17b6fcf7"
+		}
+	]
+}
