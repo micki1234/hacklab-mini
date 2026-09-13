@@ -52,3 +52,8 @@ Online assets build successfully and retain the expected-flag leak check. Headle
 ## Cloudflare migration — 13 September 2026
 
 24 Node tests pass, including Worker root/profile/referral routing, security headers, simulation, D1 compare-and-swap concurrency, founding uniqueness and private consent projection. Wrangler dry-run and local/remote schema initialization passed. The local Cloudflare browser flow passed all captures and badge/launch behavior before detecting a root-page 404; that routing issue was fixed and covered by a regression test and HTTP checks. Production Worker version a93e32bc-5d9c-472f-a1bd-d4dc558346f6 is live at https://hacklab-mini.hacklab-mini.workers.dev. Read-only production route and community endpoint checks pass. No production completion test profiles or launch emails were added. Netlify automatic builds are verified stopped; Cloudflare Git integration status is tracked in the handoff.
+
+
+## Creative redesign — 13 September 2026
+
+The local “Break the assumption” design replaces the rejected homepage with ink-black / acid-lime styling, a request graphic, direct start CTA, mission rows and a real community leaderboard. Shared navigation and styling cover existing pages without changing lab routes or backend rules. 24 tests and the online build pass; Chrome checked five routes at five widths (320–1440px), start navigation and leaderboard empty/error/retry states. Populated board rendering used a browser-only fixture. Screenshots were visually reviewed. Tests used isolated temporary storage; no production deployment or records were changed. Full completion, accessibility and production checks were not repeated.

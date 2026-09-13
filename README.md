@@ -180,3 +180,8 @@ Live site: https://hacklab-mini.hacklab-mini.workers.dev
 Cloudflare Workers serves the controlled online simulation. D1 stores private community progress; vulnerable teaching queries never touch D1. Netlify automatic builds are stopped. Run `npm run dev:cloudflare` for local preview, `npm run db:cloudflare:local` to initialize the local database, and `npm run deploy:cloudflare` for an authorized deployment. D1's remote migration is `npm run db:cloudflare:remote`; use it only for an intended production migration.
 
 Cloudflare Git build configuration: main branch, build command `npm run build:online`, deploy command `npx wrangler deploy`. New deployments use the existing D1 binding in wrangler.jsonc. Do not publish non-production branches against production D1. The original Express edition stays local.
+
+
+## Creative redesign — 13 September 2026
+
+The local “Break the assumption” design replaces the rejected homepage with ink-black / acid-lime styling, a request graphic, direct start CTA, mission rows and a real community leaderboard. Shared navigation and styling cover existing pages without changing lab routes or backend rules. 24 tests and the online build pass; Chrome checked five routes at five widths (320–1440px), start navigation and leaderboard empty/error/retry states. Populated board rendering used a browser-only fixture. Screenshots were visually reviewed. Tests used isolated temporary storage; no production deployment or records were changed. Full completion, accessibility and production checks were not repeated.
