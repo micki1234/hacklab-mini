@@ -151,7 +151,7 @@ Click View order, then use Request practice to change the order number and click
 
 ## GitHub and future updates
 
-The project is saved in the private repository https://github.com/micki1234/hacklab-mini on the `main` branch. After reviewing and committing future changes, `git push origin main` updates that same repository.
+The project is saved in the public repository https://github.com/syed-umer-dev/hacklab-mini on the `main` branch. After reviewing and committing future changes, `git push origin main` updates that same repository.
 
 **Netlify is not configured.** This app uses a running Express server and a local SQLite database. Publishing only `public/` does not provide the API routes, and importing this repository into Netlify does not automatically convert the backend. The repository push is complete; online hosting needs a separate adaptation and testing step.
 
