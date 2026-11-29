@@ -1,6 +1,14 @@
 # HackLab Mini
 
+**Live: https://hacklab-mini.hacklab-mini.workers.dev**
+
+![HackLab Mini home page](docs/screenshot.webp)
+
 A small, working ethical hacking course inside one fake online shop. Four challenges teach broken access control and SQL injection. Use a normal browser, reveal hints when needed, submit flags, and earn up to 600 XP. No accounts, Kali Linux, external targets, or build step.
+
+**Tech:** Node.js and Express with Node's built-in SQLite locally; Cloudflare Workers and D1 for the online version. 24 `node:test` tests. Everything runs against a fake shop on your own machine or the hosted simulation, never a real target.
+
+> **Spoiler:** the expected flags live in `server/flags.js`. Try the labs before reading the source.
 
 ## Start in about a minute
 
